@@ -1,0 +1,48 @@
+
+const int MAX_SIZE = 20;
+
+void inputStr(char* str)
+{
+	std::cout << "pls enter a string";
+	std::cout << std::endl;
+	std::cin.getline(str, MAX_SIZE);
+}
+
+
+
+void stringManip(char* str)
+{
+	char newStr[MAX_SIZE];
+	int i = 0;
+	while (str[i] != '\0') 
+	{
+		
+		if (str[i] >= 'a' && str[i] <= 'z')
+		{
+			newStr[i] = str[i] - 'a' + 1 + '0';
+		}
+		else if (str[i] >= 'A' && str[i] <= 'Z')
+		{
+			newStr[i] = str[i] - 'A' + 1 + '0';
+		}
+		else if (str[i] >= '0' && str[i] <= '9')
+		{
+			newStr[i] = ((str[i] + 3) % 10) + '0';
+		}
+
+		i++;
+	}
+	
+	newStr[i] = '\0';
+	std::cout << newStr;
+}
+
+int main()
+{
+
+
+	char str[MAX_SIZE];
+	inputStr(str);
+	stringManip(str);
+}
+
